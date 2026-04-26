@@ -1,0 +1,47 @@
+{
+  "capacity": { "CPU": 4, "RAM": 4 },
+  "targets": ["all"],
+  "nodes": [
+    {
+      "id": "slow_a",
+      "deps": [],
+      "action": {
+        "type": "shell",
+        "cmd": "python -c \"import time; print('Start A'); time.sleep(5); open('slow_a.txt','w').write('A done')\""
+      },
+      "inputs": [],
+      "outputs": ["slow_a.txt"],
+      "resources": { "CPU": 2, "RAM": 1 }
+    },
+    {
+      "id": "slow_b",
+      "deps": [],
+      "action": {
+        "type": "shell",
+        "cmd": "python -c \"import time; print('Start B'); time.sleep(7); open('slow_b.txt','w').write('B done')\""
+      },
+      "inputs": [],
+      "outputs": ["slow_b.txt"],
+      "resources": { "CPU": 2, "RAM": 1 }
+    },
+    {
+      "id": "slow_c",
+      "deps": ["slow_a", "slow_b"],
+      "action": {
+        "type": "shell",
+        "cmd": "python -c \"import time; print('Start C'); time.sleep(4); open('slow_c.txt','w').write('C done (after A+B)')\""
+      },
+      "inputs": ["slow_a.txt", "slow_b.txt"],
+      "outputs": ["slow_c.txt"],
+      "resources": { "CPU": 1, "RAM": 0.5 }
+    },
+    {
+      "id": "all",
+      "deps": ["slow_c"],
+      "action": null,
+      "inputs": [],
+      "outputs": [],
+      "resources": { "CPU": 0, "RAM": 0 }
+    }
+  ]
+}
